@@ -1,0 +1,33 @@
+<h2 mat-dialog-title>Add Comment</h2>
+
+<mat-dialog-content>
+  <p class="transaction-ref">Transaction: {{ data.transaction.transactionId }}</p>
+  <p><strong>Previous Comments</strong></p>
+  @if (data.transaction.comments.length) {
+    <ul>
+      @for (existingComment of data.transaction.comments; track $index) {
+        <li>{{ existingComment }}</li>
+      }
+    </ul>
+  } @else {
+    <p>No comments added yet.</p>
+  }
+
+  <form [formGroup]="form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>New Comment</mat-label>
+      <textarea matInput formControlName="comment" rows="4" maxlength="500"></textarea>
+      @if (form.controls.comment.hasError('required')) {
+        <mat-error>Comment is required</mat-error>
+      }
+      @if (form.controls.comment.hasError('maxlength')) {
+        <mat-error>Comment must be at most 500 characters</mat-error>
+      }
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="cancel()">Cancel</button>
+  <button mat-flat-button color="primary" type="button" (click)="save()">Save</button>
+</mat-dialog-actions>

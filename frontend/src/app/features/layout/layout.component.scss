@@ -1,0 +1,28 @@
+.spacer {
+  flex: 1;
+}
+
+.brand {
+  font-weight: 600;
+}
+
+.user-info {
+  margin-right: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.content {
+  padding: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.active-link {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+@media (max-width: 768px) {
+  .user-info {
+    display: none;
+  }
+}

@@ -1,0 +1,17 @@
+<mat-toolbar color="primary">
+  <span class="brand">Transaction App</span>
+  <span class="spacer"></span>
+
+  <a mat-button routerLink="/transactions" routerLinkActive="active-link">Transactions</a>
+  <a mat-button routerLink="/reports" routerLinkActive="active-link">Reports</a>
+
+  <span class="user-info">{{ authService.currentUser()?.username }} ({{ authService.currentUser()?.role }})</span>
+  <button mat-button (click)="logout()">
+    <mat-icon>logout</mat-icon>
+    Logout
+  </button>
+</mat-toolbar>
+
+<main class="content">
+  <router-outlet></router-outlet>
+</main>
