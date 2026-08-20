@@ -18,12 +18,10 @@ yarn-error.log
 .c9/
 *.launch
 .settings/
-
 *.sublime-workspace
 
 # Visual Studio Code
-.vscode/*.*
-.angular/*.*
+.vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
