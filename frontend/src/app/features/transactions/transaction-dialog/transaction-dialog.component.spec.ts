@@ -23,6 +23,16 @@ describe('TransactionDialogComponent', () => {
     expect(fixture.componentInstance.isEdit).toBe(false);
   });
 
+  it('disables transaction ID in edit mode while preserving its value', () => {
+    const data = TestBed.inject(MAT_DIALOG_DATA) as { transaction?: { transactionId: string } };
+    data.transaction = { transactionId: 'TXN-EDIT' };
+
+    const fixture = TestBed.createComponent(TransactionDialogComponent);
+
+    expect(fixture.componentInstance.form.controls.transactionId.disabled).toBe(true);
+    expect(fixture.componentInstance.form.getRawValue().transactionId).toBe('TXN-EDIT');
+  });
+
   it('does not save invalid form', () => {
     const fixture = TestBed.createComponent(TransactionDialogComponent);
     fixture.detectChanges();

@@ -38,7 +38,10 @@ export class TransactionDialogComponent {
   readonly transactionTypes: TransactionType[] = ['DEBIT', 'CREDIT', 'REFUND', 'TRANSFER'];
 
   form = this.fb.nonNullable.group({
-    transactionId: [this.data.transaction?.transactionId ?? '', [Validators.required, Validators.maxLength(50)]],
+    transactionId: [
+      { value: this.data.transaction?.transactionId ?? '', disabled: this.isEdit },
+      [Validators.required, Validators.maxLength(50)]
+    ],
     transactionDate: [this.parseDate(this.data.transaction?.timestamp) ?? new Date(), Validators.required],
     transactionTime: [this.parseTime(this.data.transaction?.timestamp), Validators.required],
     accountId: [this.data.transaction?.accountId ?? '', [Validators.required, Validators.maxLength(50)]],
