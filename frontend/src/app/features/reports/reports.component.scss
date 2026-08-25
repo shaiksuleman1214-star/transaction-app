@@ -1,3 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&display=swap');
+
+.summary-cards {
+  --report-ink: #17212b;
+  --report-muted: #65727d;
+  --report-teal: #007c83;
+  --report-coral: #d45b4c;
+  --report-gold: #c58b27;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
 .page-header {
   display: flex;
   justify-content: space-between;
@@ -35,9 +46,81 @@
   margin-bottom: 1.5rem;
 }
 
-.summary-cards mat-card-content {
-  font-size: 1.5rem;
-  font-weight: 600;
+.summary-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 142px;
+  border-top: 4px solid var(--report-teal);
+  box-shadow: 0 8px 24px rgba(23, 33, 43, 0.08);
+}
+
+.summary-card::after {
+  position: absolute;
+  right: -24px;
+  bottom: -34px;
+  width: 110px;
+  height: 110px;
+  border: 18px solid rgba(0, 124, 131, 0.08);
+  border-radius: 50%;
+  content: '';
+}
+
+.summary-card .mat-mdc-card-title {
+  color: var(--report-muted);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.summary-card .mat-mdc-card-content {
+  color: var(--report-ink);
+  padding-top: 1rem;
+}
+
+.total-card {
+  border-top-color: var(--report-teal);
+}
+
+.total-card mat-card-content {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.status-card {
+  border-top-color: var(--report-coral);
+}
+
+.status-card::after {
+  border-color: rgba(212, 91, 76, 0.1);
+}
+
+.currency-card {
+  border-top-color: var(--report-gold);
+}
+
+.currency-card::after {
+  border-color: rgba(197, 139, 39, 0.12);
+}
+
+.breakdown-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.25rem 0;
+  color: var(--report-muted);
+  font-size: 0.9rem;
+}
+
+.breakdown-row strong {
+  color: var(--report-ink);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
 }
 
 .table-container {

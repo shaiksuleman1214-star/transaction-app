@@ -45,25 +45,25 @@
 
 @if (summary) {
   <div class="summary-cards">
-    <mat-card>
+    <mat-card class="summary-card total-card">
       <mat-card-title>Total Records</mat-card-title>
       <mat-card-content>{{ summary.totalRecords }}</mat-card-content>
     </mat-card>
 
-    <mat-card>
+    <mat-card class="summary-card status-card">
       <mat-card-title>By Status</mat-card-title>
       <mat-card-content>
         @for (entry of statusEntries(); track entry[0]) {
-          <div>{{ entry[0] }}: {{ entry[1] }}</div>
+          <div class="breakdown-row"><span>{{ entry[0] }}</span><strong>{{ entry[1] }}</strong></div>
         }
       </mat-card-content>
     </mat-card>
 
-    <mat-card>
+    <mat-card class="summary-card currency-card">
       <mat-card-title>By Currency</mat-card-title>
       <mat-card-content>
         @for (entry of currencyEntries(); track entry[0]) {
-          <div>{{ entry[0] }}: {{ entry[1] }}</div>
+          <div class="breakdown-row"><span>{{ entry[0] }}</span><strong>{{ entry[1] }}</strong></div>
         }
       </mat-card-content>
     </mat-card>

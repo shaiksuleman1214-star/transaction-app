@@ -1,13 +1,22 @@
 .login-page {
+  position: relative;
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #e8eaf6, #f3e5f5);
+  background: url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=2400&q=85') center / cover no-repeat;
   padding: 1rem;
 }
 
+.login-page::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(8, 24, 38, 0.78), rgba(8, 24, 38, 0.28));
+  content: '';
+}
+
 .login-card {
+  position: relative;
   width: 100%;
   max-width: 420px;
 }
